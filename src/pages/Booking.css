@@ -1,0 +1,770 @@
+/* ==========================================
+   ROSÉ BEAUTY STUDIO - BOOKING PAGE
+========================================== */
+
+.booking-page {
+  --bk-primary: #cf607e;
+  --bk-dark: #a83e5d;
+  --bk-light: #fff0f4;
+  --bk-gold: #c9a46c;
+  --bk-text: #382d32;
+  --bk-muted: #85777d;
+  --bk-border: #eadce1;
+  --bk-bg: #fcf8f9;
+  --bk-white: #ffffff;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bk-bg);
+  color: var(--bk-text);
+  font-family: "Poppins", sans-serif;
+}
+
+.booking-page *,
+.booking-page *::before,
+.booking-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.booking-page .booking-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 75px 24px 65px;
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #fce8ee 0%,
+    #fff4ed 55%,
+    #fffaf8 100%
+  );
+}
+
+.booking-page .booking-eyebrow {
+  display: inline-block;
+  color: var(--bk-dark);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.booking-page .booking-header h1 {
+  margin: 18px 0;
+  color: var(--bk-text);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.booking-page .booking-header h1 em {
+  color: var(--bk-primary);
+  font-weight: 500;
+}
+
+.booking-page .booking-header p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--bk-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.booking-page .booking-header-line {
+  width: 60px;
+  height: 3px;
+  margin: 24px auto 0;
+  border-radius: 10px;
+  background: var(--bk-gold);
+}
+
+/* Decorative circles */
+
+.booking-page .booking-header::before,
+.booking-page .booking-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(207, 96, 126, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+
+  box-shadow:
+    0 0 0 35px rgba(207, 96, 126, 0.03),
+    0 0 0 70px rgba(207, 96, 126, 0.02);
+}
+
+.booking-page .booking-header::before {
+  top: -210px;
+  left: -130px;
+}
+
+.booking-page .booking-header::after {
+  bottom: -230px;
+  right: -130px;
+}
+
+/* ==========================================
+   MAIN BOOKING LAYOUT
+========================================== */
+
+.booking-page .booking-section {
+  width: 100%;
+  padding: 50px 0 80px;
+}
+
+.booking-page .booking-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.booking-page .booking-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  align-items: start;
+  gap: 35px;
+}
+
+.booking-page .booking-sidebar,
+.booking-page .booking-main {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   LEFT SIDE IMAGE CARD
+========================================== */
+
+.booking-page .booking-image-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  height: 450px;
+
+  border-radius: 20px;
+  background: #b9a29d;
+  box-shadow: 0 12px 35px rgba(56, 45, 50, 0.1);
+}
+
+.booking-page .booking-image-card img {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.7s ease;
+}
+
+.booking-page .booking-image-card:hover img {
+  transform: scale(1.04);
+}
+
+.booking-page .booking-image-card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(25, 15, 20, 0.02) 0%,
+    rgba(25, 15, 20, 0.15) 40%,
+    rgba(25, 15, 20, 0.85) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Image overlay content */
+
+.booking-page .booking-image-overlay {
+  position: absolute;
+  z-index: 2;
+  right: 30px;
+  bottom: 35px;
+  left: 30px;
+
+  color: #ffffff;
+}
+
+.booking-page .booking-image-overlay > span {
+  display: inline-block;
+  margin-bottom: 14px;
+
+  color: #f4d5aa;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.booking-page .booking-image-overlay h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.booking-page .booking-image-overlay p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   BENEFITS CARD
+========================================== */
+
+.booking-page .booking-benefits {
+  margin-top: 25px;
+  padding: 28px;
+
+  border: 1px solid var(--bk-border);
+  border-radius: 18px;
+
+  background: var(--bk-white);
+  box-shadow: 0 6px 25px rgba(56, 45, 50, 0.04);
+}
+
+.booking-page .booking-benefits > h2 {
+  margin: 10px 0 20px;
+  color: var(--bk-text);
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.booking-page .booking-benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid var(--bk-border);
+}
+
+.booking-page .booking-benefit:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.booking-page .booking-benefit-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+  background: var(--bk-light);
+  color: var(--bk-dark);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.booking-page .booking-benefit-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.booking-page .booking-benefit:hover
+.booking-benefit-icon {
+  background: var(--bk-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.booking-page .booking-benefit h3 {
+  margin: 0 0 5px;
+  color: var(--bk-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.booking-page .booking-benefit p {
+  margin: 0;
+  color: var(--bk-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   LOCATION NOTE
+========================================== */
+
+.booking-page .booking-location-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 24px;
+  padding: 22px;
+
+  border: 1px solid #efd6df;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #fff0f4,
+    #fff5ed
+  );
+}
+
+.booking-page .booking-location-note > svg {
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  color: var(--bk-primary);
+}
+
+.booking-page .booking-location-note strong {
+  color: var(--bk-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.booking-page .booking-location-note p {
+  margin: 5px 0 0;
+  color: var(--bk-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   RIGHT SIDE BOOKING FORM CARD
+========================================== */
+
+.booking-page .booking-form-card {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  min-width: 0;
+  padding: 35px;
+
+  border: 1px solid var(--bk-border);
+  border-radius: 20px;
+
+  background: var(--bk-white);
+  box-shadow: 0 10px 40px rgba(56, 45, 50, 0.06);
+}
+
+.booking-page .booking-form-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    var(--bk-primary),
+    var(--bk-gold),
+    var(--bk-primary)
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   FORM HEADER
+========================================== */
+
+.booking-page .booking-form-header {
+  text-align: left;
+}
+
+.booking-page .booking-calendar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+  margin-bottom: 20px;
+
+  border: 1px solid #f0d4de;
+  border-radius: 14px;
+
+  background: var(--bk-light);
+  color: var(--bk-dark);
+}
+
+.booking-page .booking-calendar-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.booking-page .booking-form-header h2 {
+  margin: 12px 0;
+  color: var(--bk-text);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.booking-page .booking-form-header p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--bk-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.booking-page .booking-form-divider {
+  width: 100%;
+  height: 1px;
+  margin: 28px 0;
+  background: var(--bk-border);
+}
+
+/* ==========================================
+   BOOKING FORM WRAPPER
+
+   Actual form fields and time slots are
+   managed by BookingForm.css.
+========================================== */
+
+.booking-page .booking-wrap {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.booking-page .booking-wrap > .bf-form {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ==========================================
+   BOTTOM NOTE
+========================================== */
+
+.booking-page .booking-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 22px 15px;
+  color: var(--bk-muted);
+  text-align: center;
+}
+
+.booking-page .booking-bottom-note svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--bk-primary);
+}
+
+.booking-page .booking-bottom-note span {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1440px) {
+  .booking-page .booking-container {
+    max-width: 1380px;
+  }
+
+  .booking-page .booking-layout {
+    gap: 45px;
+  }
+
+  .booking-page .booking-form-card {
+    padding: 40px;
+  }
+
+  .booking-page .booking-image-card {
+    height: 480px;
+  }
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1100px) {
+  .booking-page .booking-container {
+    padding: 0 24px;
+  }
+
+  .booking-page .booking-layout {
+    grid-template-columns:
+      minmax(0, 0.8fr)
+      minmax(0, 1.2fr);
+
+    gap: 24px;
+  }
+
+  .booking-page .booking-form-card {
+    padding: 26px;
+  }
+
+  .booking-page .booking-benefits {
+    padding: 22px;
+  }
+
+  .booking-page .booking-image-card {
+    height: 390px;
+  }
+
+  .booking-page .booking-image-overlay {
+    right: 22px;
+    bottom: 25px;
+    left: 22px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .booking-page .booking-header {
+    padding: 60px 20px 50px;
+  }
+
+  .booking-page .booking-container {
+    max-width: 740px;
+    padding: 0 20px;
+  }
+
+  .booking-page .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .booking-page .booking-section {
+    padding: 30px 0 55px;
+  }
+
+  /* Booking form appears first */
+
+  .booking-page .booking-main {
+    order: -1;
+  }
+
+  .booking-page .booking-form-card {
+    padding: 30px;
+  }
+
+  .booking-page .booking-image-card {
+    height: 350px;
+  }
+
+  .booking-page .booking-bottom-note {
+    padding-bottom: 0;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .booking-page .booking-header {
+    padding: 45px 16px 40px;
+  }
+
+  .booking-page .booking-header h1 {
+    margin: 14px 0;
+    font-size: 36px;
+    letter-spacing: -0.5px;
+  }
+
+  .booking-page .booking-header p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .booking-page .booking-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+  }
+
+  .booking-page .booking-header-line {
+    margin-top: 20px;
+  }
+
+  .booking-page .booking-container {
+    padding: 0 14px;
+  }
+
+  .booking-page .booking-section {
+    padding: 22px 0 40px;
+  }
+
+  .booking-page .booking-layout {
+    gap: 20px;
+  }
+
+  .booking-page .booking-form-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .booking-page .booking-form-header h2 {
+    font-size: 28px;
+  }
+
+  .booking-page .booking-form-header p {
+    font-size: 12px;
+  }
+
+  .booking-page .booking-calendar-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 16px;
+  }
+
+  .booking-page .booking-calendar-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .booking-page .booking-form-divider {
+    margin: 22px 0;
+  }
+
+  .booking-page .booking-image-card {
+    height: 300px;
+    border-radius: 16px;
+  }
+
+  .booking-page .booking-image-overlay h2 {
+    font-size: 36px;
+  }
+
+  .booking-page .booking-image-overlay p {
+    font-size: 12px;
+  }
+
+  .booking-page .booking-benefits {
+    margin-top: 18px;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .booking-page .booking-benefits > h2 {
+    font-size: 26px;
+  }
+
+  .booking-page .booking-benefit {
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .booking-page .booking-benefit-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .booking-page .booking-benefit h3 {
+    font-size: 13px;
+  }
+
+  .booking-page .booking-benefit p {
+    font-size: 11px;
+  }
+
+  .booking-page .booking-location-note {
+    margin-top: 18px;
+    padding: 17px;
+  }
+
+  .booking-page .booking-bottom-note span {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .booking-page .booking-container {
+    padding: 0 10px;
+  }
+
+  .booking-page .booking-form-card {
+    padding: 22px 14px;
+  }
+
+  .booking-page .booking-header h1 {
+    font-size: 30px;
+  }
+
+  .booking-page .booking-image-card {
+    height: 260px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-page .booking-image-card img,
+  .booking-page .booking-benefit-icon {
+    transition: none;
+  }
+}

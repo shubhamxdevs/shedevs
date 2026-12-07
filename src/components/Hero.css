@@ -1,0 +1,118 @@
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #ffe8dc 0%, #fbe4e8 100%);
+  overflow: hidden;
+  padding: 48px 0 56px;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 161, 91, 0.3), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #d86a82;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(58, 42, 46, 0.08);
+}
+
+.hero-title {
+  font-size: 2.3rem;
+  margin-bottom: 14px;
+}
+
+.hero-title span {
+  color: #d86a82;
+  font-style: italic;
+}
+
+.hero-text {
+  color: #7d6a6f;
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 14px rgba(58, 42, 46, 0.08);
+}
+
+.hero-badge svg {
+  color: #c9a15b;
+}
+
+.hero-image-wrap {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 200px 200px 16px 16px;
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  box-shadow: 0 8px 28px rgba(216, 106, 130, 0.15);
+}
+
+.hero-image-wrap img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hero-image-wrap:hover img {
+  transform: scale(1.05);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 72px 0;
+  }
+  .hero-inner {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .hero-title {
+    font-size: 3.4rem;
+  }
+  .hero-image-wrap img {
+    height: 480px;
+  }
+}

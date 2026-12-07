@@ -1,0 +1,802 @@
+/* ==========================================
+   ROSÉ BEAUTY STUDIO - BOOKING FORM
+========================================== */
+
+.bf-form {
+  --bf-primary: #cf607e;
+  --bf-dark: #a83e5d;
+  --bf-text: #382d32;
+  --bf-muted: #85777d;
+  --bf-border: #eadce1;
+  --bf-light: #fff3f6;
+  --bf-white: #ffffff;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--bf-text);
+}
+
+.bf-form *,
+.bf-form *::before,
+.bf-form *::after {
+  box-sizing: border-box;
+}
+
+/* SECTION */
+
+.bf-form .bf-section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--bf-border);
+}
+
+.bf-form .bf-section:first-child {
+  padding-top: 0;
+}
+
+.bf-form .bf-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.bf-form .bf-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bf-light);
+  color: var(--bf-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bf-form .bf-section-heading h3 {
+  margin: 0 0 4px;
+  color: var(--bf-text);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bf-form .bf-section-heading p {
+  margin: 0;
+  color: var(--bf-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* FORM FIELDS */
+
+.bf-form .bf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  margin-bottom: 22px;
+}
+
+.bf-form .bf-field:last-child {
+  margin-bottom: 0;
+}
+
+.bf-form .bf-field label,
+.bf-form .bf-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--bf-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.bf-form .bf-field label > span,
+.bf-form .bf-label > span {
+  color: var(--bf-primary);
+}
+
+.bf-form .bf-field label svg,
+.bf-form .bf-label svg {
+  width: 15px;
+  height: 15px;
+  color: var(--bf-dark);
+}
+
+.bf-form .bf-field label small {
+  margin-left: auto;
+  color: var(--bf-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.bf-form .bf-field-hint {
+  margin: 0 0 4px;
+  color: var(--bf-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* INPUTS */
+
+.bf-form .bf-field input,
+.bf-form .bf-field select,
+.bf-form .bf-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 14px 16px;
+
+  border: 1px solid var(--bf-border);
+  border-radius: 10px;
+  outline: none;
+
+  background: #fcfafb;
+  color: var(--bf-text);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.bf-form .bf-field input::placeholder,
+.bf-form .bf-field textarea::placeholder {
+  color: #a89ba1;
+  font-size: 13px;
+}
+
+.bf-form .bf-field input:hover,
+.bf-form .bf-field select:hover,
+.bf-form .bf-field textarea:hover {
+  border-color: #d6b7c2;
+}
+
+.bf-form .bf-field input:focus,
+.bf-form .bf-field select:focus,
+.bf-form .bf-field textarea:focus {
+  background: #ffffff;
+  border-color: var(--bf-primary);
+  box-shadow: 0 0 0 3px rgba(207, 96, 126, 0.1);
+}
+
+.bf-form .bf-field select {
+  cursor: pointer;
+}
+
+.bf-form .bf-field input[type="date"] {
+  cursor: pointer;
+  color-scheme: light;
+}
+
+.bf-form .bf-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ==========================================
+   TIME SLOT GRID
+========================================== */
+
+.bf-form .bf-time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+/* Default time slot */
+
+.bf-form .bf-time-slots .bf-time-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 6px;
+
+  border: 1px solid var(--bf-border);
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: var(--bf-text);
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+
+  cursor: pointer;
+  box-shadow: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.bf-form .bf-time-slot svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--bf-primary);
+}
+
+/* Hover */
+
+.bf-form .bf-time-slots .bf-time-slot:hover {
+  background: var(--bf-light);
+  border-color: var(--bf-primary);
+  color: var(--bf-dark);
+  transform: translateY(-2px);
+}
+
+/* Selected time slot */
+
+.bf-form .bf-time-slots .bf-time-slot.bf-selected {
+  background: var(--bf-primary);
+  border-color: var(--bf-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(207, 96, 126, 0.2);
+}
+
+.bf-form .bf-time-slot.bf-selected svg {
+  color: #ffffff;
+}
+
+.bf-form .bf-time-slots .bf-time-slot.bf-selected:hover {
+  background: var(--bf-dark);
+  border-color: var(--bf-dark);
+  color: #ffffff;
+}
+
+/* Disabled slot */
+
+.bf-form .bf-time-slots .bf-time-slot:disabled {
+  background: #f1f1f1;
+  border-color: #e2e2e2;
+  color: #a0a0a0;
+  cursor: not-allowed;
+  transform: none;
+  text-decoration: line-through;
+  box-shadow: none;
+}
+
+/* Selected time message */
+
+.bf-form .bf-selected-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--bf-dark);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bf-form .bf-selected-time svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================
+   PERSONAL DETAILS GRID
+========================================== */
+
+.bf-form .bf-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.bf-form .bf-form-row .bf-field {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   SERVICE LOCATION CARDS
+========================================== */
+
+.bf-form .bf-location-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bf-form .bf-location-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 135px;
+  margin: 0;
+  padding: 18px;
+
+  border: 1px solid var(--bf-border);
+  border-radius: 13px;
+
+  background: #ffffff;
+  color: var(--bf-text);
+  font-family: "Poppins", sans-serif;
+  text-align: left;
+
+  cursor: pointer;
+  box-shadow: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.bf-form .bf-location-card:hover {
+  border-color: var(--bf-primary);
+  background: #fff8fa;
+}
+
+.bf-form .bf-location-card.bf-location-active {
+  border-color: var(--bf-primary);
+  background: var(--bf-light);
+  box-shadow: 0 0 0 1px var(--bf-primary);
+}
+
+.bf-form .bf-location-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+
+  border-radius: 9px;
+  background: #fce4eb;
+  color: var(--bf-dark);
+}
+
+.bf-form .bf-location-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.bf-form .bf-location-card strong {
+  color: var(--bf-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bf-form .bf-location-card > span {
+  color: var(--bf-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.bf-form .bf-location-radio {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 17px;
+  height: 17px;
+
+  border: 1.5px solid #d5c4ca;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.bf-form .bf-location-active .bf-location-radio {
+  border-color: var(--bf-primary);
+}
+
+.bf-form .bf-location-active .bf-location-radio::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bf-primary);
+}
+
+.bf-form .bf-address,
+.bf-form .bf-notes {
+  margin-top: 22px;
+}
+
+/* ==========================================
+   BOOKING SUMMARY
+========================================== */
+
+.bf-form .bf-summary {
+  margin: 28px 0;
+  padding: 23px;
+  border: 1px solid var(--bf-border);
+  border-radius: 14px;
+  background: #fff8fa;
+}
+
+.bf-form .bf-summary h3 {
+  margin: 0 0 18px;
+  color: var(--bf-text);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.bf-form .bf-summary-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bf-form .bf-summary-row > span {
+  color: var(--bf-muted);
+}
+
+.bf-form .bf-summary-row strong {
+  color: var(--bf-text);
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.bf-form .bf-summary-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px dashed #dfc4ce;
+}
+
+.bf-form .bf-summary-total span {
+  display: block;
+  color: var(--bf-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bf-form .bf-summary-total small {
+  display: block;
+  margin-top: 4px;
+  color: var(--bf-muted);
+  font-size: 10px;
+}
+
+.bf-form .bf-summary-total > strong {
+  color: var(--bf-dark);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.bf-form .bf-submit,
+.bf-success .bf-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+  margin: 24px 0 0;
+  padding: 15px 20px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #cf607e;
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(207, 96, 126, 0.2);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bf-form .bf-submit:hover:not(:disabled),
+.bf-success .bf-submit:hover {
+  background: #a83e5d;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(207, 96, 126, 0.3);
+}
+
+.bf-form .bf-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bf-form .bf-submit svg,
+.bf-success .bf-submit svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.bf-form .bf-note,
+.bf-success .bf-note {
+  margin: 15px 0 0;
+  color: #85777d;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ==========================================
+   VALIDATION
+========================================== */
+
+.bf-form .bf-error {
+  display: block;
+  color: #c0394b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.bf-form .bf-field .bf-invalid {
+  border-color: #c0394b;
+  background: #fff5f5;
+}
+
+.bf-form .bf-general-error {
+  margin-top: 18px;
+  padding: 13px 16px;
+  border: 1px solid #f0c4cb;
+  border-radius: 8px;
+  background: #fff0f2;
+  color: #b83345;
+  font-size: 12px;
+}
+
+/* ==========================================
+   SUCCESS SCREEN
+========================================== */
+
+.bf-success {
+  padding: 35px 15px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.bf-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+
+  border-radius: 50%;
+  background: #eaf8ee;
+  color: #37884d;
+}
+
+.bf-success-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.bf-success h2 {
+  margin: 0 0 14px;
+  color: #382d32;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+}
+
+.bf-success p {
+  margin: 0;
+  color: #85777d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.bf-booking-id {
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px dashed #cf607e;
+  border-radius: 10px;
+  background: #fff3f6;
+  color: #a83e5d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.bf-loading {
+  padding: 60px 20px;
+  text-align: center;
+  color: #85777d;
+  font-size: 13px;
+}
+
+.bf-spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 16px;
+  border: 3px solid #f4dce4;
+  border-top-color: #cf607e;
+  border-radius: 50%;
+  animation: bf-spin 0.8s linear infinite;
+}
+
+@keyframes bf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.bf-form button:focus-visible,
+.bf-success button:focus-visible {
+  outline: 2px solid #a83e5d;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .bf-form .bf-time-slots {
+    gap: 8px;
+  }
+
+  .bf-form .bf-time-slots .bf-time-slot {
+    font-size: 11px;
+    gap: 5px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+  .bf-form .bf-section {
+    padding: 23px 0;
+  }
+
+  .bf-form .bf-section-heading {
+    gap: 11px;
+    margin-bottom: 20px;
+  }
+
+  .bf-form .bf-section-heading h3 {
+    font-size: 21px;
+  }
+
+  .bf-form .bf-step {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .bf-form .bf-form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .bf-form .bf-time-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bf-form .bf-time-slots .bf-time-slot {
+    min-height: 44px;
+    padding: 10px 5px;
+    font-size: 11px;
+  }
+
+  .bf-form .bf-time-slot svg {
+    display: none;
+  }
+
+  .bf-form .bf-field input,
+  .bf-form .bf-field select,
+  .bf-form .bf-field textarea {
+    min-height: 50px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .bf-form .bf-location-options {
+    gap: 10px;
+  }
+
+  .bf-form .bf-location-card {
+    min-height: 125px;
+    padding: 13px;
+  }
+
+  .bf-form .bf-location-card strong {
+    font-size: 13px;
+  }
+
+  .bf-form .bf-location-card > span {
+    font-size: 10px;
+  }
+
+  .bf-form .bf-location-radio {
+    top: 13px;
+    right: 13px;
+  }
+
+  .bf-form .bf-summary {
+    padding: 17px;
+  }
+
+  .bf-form .bf-summary-total > strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .bf-form .bf-time-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bf-form .bf-location-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-form *,
+  .bf-success * {
+    transition: none !important;
+  }
+
+  .bf-spinner {
+    animation: none;
+  }
+}

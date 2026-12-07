@@ -1,0 +1,51 @@
+.review-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  border-top: 3px solid #c9a15b;
+  box-shadow: 0 4px 14px rgba(58, 42, 46, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 28px rgba(216, 106, 130, 0.15);
+}
+
+.review-card__stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 10px;
+  color: #c9a15b;
+}
+
+.review-card__text {
+  color: #7d6a6f;
+  font-size: 0.92rem;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.review-card__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-card__user img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-card__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #3a2a2e;
+}
+
+.review-card__service {
+  font-size: 0.78rem;
+  color: #d86a82;
+}

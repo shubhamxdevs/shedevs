@@ -1,0 +1,86 @@
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(58, 42, 46, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(216, 106, 130, 0.15);
+}
+
+.service-card__img {
+  display: block;
+  height: 200px;
+  overflow: hidden;
+}
+
+.service-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.service-card:hover .service-card__img img {
+  transform: scale(1.08);
+}
+
+.service-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  flex: 1;
+}
+
+.service-card__cat {
+  color: #c9a15b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.service-card__title {
+  font-size: 1.15rem;
+  color: #3a2a2e;
+}
+
+.service-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 8px;
+  color: #7d6a6f;
+  font-size: 0.85rem;
+}
+
+.service-card__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.service-card__price {
+  color: #d86a82;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.service-card__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.service-card__actions .btn {
+  flex: 1;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+}
