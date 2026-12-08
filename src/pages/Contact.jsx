@@ -17,7 +17,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import "./Contact.css";
 
 const CONTACT = {
-  phone: "",
+  phone: "7651804046",
   whatsapp: "",
   email: "",
   instagram: "",
@@ -154,7 +154,7 @@ export default function Contact() {
                   {CONTACT.phone}
                 </a>
               ) : (
-                <span>Phone number coming soon</span>
+                <span>+91 7651804046</span>
               )}
             </article>
 
@@ -178,7 +178,7 @@ export default function Contact() {
                   Start Conversation <FiArrowRight />
                 </a>
               ) : (
-                <span>WhatsApp coming soon</span>
+                <span>Coming Soon</span>
               )}
             </article>
 
@@ -198,7 +198,7 @@ export default function Contact() {
                   {CONTACT.email}
                 </a>
               ) : (
-                <span>Email address coming soon</span>
+                <span>shegroomsdotin@gmail.com</span>
               )}
             </article>
 
